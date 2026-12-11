@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySync | Your Study Space</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">✦</span>
+            <h2>StudySync<span>.</span></h2>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <nav class="navigation">
+            <a href="#dashboard" class="nav-link active">⌂ Dashboard</a>
+            <a href="#subjects" class="nav-link">▣ My Subjects</a>
+            <a href="#tasks" class="nav-link">☑ Daily Tasks</a>
+            <a href="#timer-section" class="nav-link">◷ Study Timer</a>
+            <a href="#analytics" class="nav-link">▥ Analytics</a>
+        </nav>
+
+        <div class="sidebar-note">
+            <span>🌱</span>
+            <h3>Little progress is still progress.</h3>
+            <p>Keep learning, one day at a time.</p>
+        </div>
+
+        <div class="sidebar-footer">
+            Made for your learning journey ♡
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN AREA -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="mobile-brand">
+                <h2>StudySync<span>.</span></h2>
+                <button id="menuToggle">☰</button>
+            </div>
+
+            <div>
+                <p class="date-text" id="currentDate"></p>
+                <h1 id="greeting">Hello, Student! ✨</h1>
+                <p class="subtitle">Let's make today count.</p>
+            </div>
+
+            <div class="top-actions">
+                <button class="icon-btn" id="themeToggle"
+                    title="Toggle dark mode">🌙</button>
+
+                <div class="profile">
+                    <div class="avatar">S</div>
+                    <span>My Space</span>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+
+            <div class="welcome-banner">
+
+                <div>
+                    <span class="eyebrow">YOUR PERSONAL STUDY SPACE</span>
+                    <h2>Dream it. Plan it. Do it.</h2>
+                    <p>Every small effort brings you closer to your goals.</p>
+                    <a href="#tasks" class="banner-btn">View my tasks →</a>
+                </div>
+
+                <div class="banner-decoration">✦</div>
+
+            </div>
+
+
+            <!-- STAT CARDS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span class="stat-icon">◷</span>
+                    <p>Study Time</p>
+                    <h2 id="totalStudyTime">0m</h2>
+                    <small>Total tracked time</small>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">✓</span>
+                    <p>Completed Tasks</p>
+                    <h2 id="totalCompleted">0</h2>
+                    <small>Tasks finished</small>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">◎</span>
+                    <p>Daily Goal</p>
+                    <h2 id="goalDisplay">0%</h2>
+                    <small id="goalStatus">4 hours target</small>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">✧</span>
+                    <p>My Subjects</p>
+                    <h2 id="subjectCount">0</h2>
+                    <small>Subjects being tracked</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUBJECTS -->
+        <section id="subjects">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR LEARNING</span>
+                    <h2>My Subjects</h2>
+                    <p>Keep track of what you're learning.</p>
+                </div>
+
+                <button class="primary-btn" id="addSubjectBtn">
+                    + Add Subject
+                </button>
+            </div>
+
+            <div class="subject-grid" id="subjectList"></div>
+
+        </section>
+
+
+        <!-- TASKS -->
+        <section id="tasks">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">STAY ORGANIZED</span>
+                    <h2>Today's Tasks</h2>
+                    <p>One task at a time. You've got this!</p>
+                </div>
+
+                <span class="task-counter" id="taskCounter">0 tasks</span>
+            </div>
+
+            <div class="task-panel">
+
+                <div class="task-input-area">
+
+                    <input type="text" id="taskInput"
+                        placeholder="What do you want to accomplish?">
+
+                    <select id="taskSubject">
+                        <option value="">General</option>
+                    </select>
+
+                    <button class="primary-btn" id="addTaskBtn">
+                        + Add Task
+                    </button>
+
+                </div>
+
+                <div class="task-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+
+                <div id="taskList" class="task-list"></div>
+
+                <div class="empty-state" id="emptyTasks">
+                    <span>🌷</span>
+                    <h3>No tasks here yet!</h3>
+                    <p>Add something you'd like to accomplish.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TIMER -->
+        <section id="timer-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">FOCUS MODE</span>
+                    <h2>Study Timer</h2>
+                    <p>Give your attention to one thing at a time.</p>
+                </div>
+            </div>
+
+            <div class="timer-panel">
+
+                <div class="timer-circle">
+                    <div class="timer-inner">
+                        <span id="timerLabel">FOCUS SESSION</span>
+                        <h2 id="timerDisplay">00:00:00</h2>
+                        <p id="timerStatus">Ready when you are!</p>
+                    </div>
+                </div>
+
+                <div class="timer-controls">
+                    <button class="primary-btn" id="startTimer">▶ Start</button>
+                    <button class="secondary-btn" id="pauseTimer">Ⅱ Pause</button>
+                    <button class="secondary-btn" id="resetTimer">↻ Reset</button>
+                </div>
+
+                <p class="timer-tip">☕ Remember to take breaks between study sessions.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANALYTICS -->
+        <section id="analytics">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR CONSISTENCY</span>
+                    <h2>Weekly Analytics</h2>
+                    <p>See how much time you've invested in learning.</p>
+                </div>
+            </div>
+
+            <div class="analytics-panel">
+
+                <div class="chart-header">
+                    <h3>Study hours this week</h3>
+                    <span>Last 7 days</span>
+                </div>
+
+                <div class="chart" id="weeklyChart"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DAILY GOAL -->
+        <section id="daily-goal">
+
+            <div class="goal-panel">
+
+                <div>
+                    <span class="eyebrow">A LITTLE EVERY DAY</span>
+                    <h2>My Daily Study Goal</h2>
+                    <p>Set a target and work towards it.</p>
+                </div>
+
+                <div class="goal-controls">
+                    <input type="number" id="goalInput"
+                        min="1" max="24" value="4">
+
+                    <span>hours / day</span>
+
+                    <button class="primary-btn" id="saveGoal">
+                        Save Goal
+                    </button>
+                </div>
+
+                <div class="goal-track">
+                    <div id="goalBar"></div>
+                </div>
+
+                <p id="goalProgressText">0 of 4 hours completed</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUOTE -->
+        <section class="quote-card">
+
+            <span>✦ A NOTE TO YOURSELF ✦</span>
+
+            <h2 id="quoteText">
+                "You are allowed to grow at your own pace."
+            </h2>
+
+            <button id="newQuoteBtn">Another little reminder ↗</button>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <p>StudySync © 2026 | Built with patience and purple dreams 💜</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- SUBJECT MODAL -->
+<div class="modal" id="subjectModal">
+
+    <div class="modal-content">
+
+        <button class="close-modal" id="closeSubjectModal">×</button>
+
+        <h2>Add a Subject</h2>
+        <p>Create your own learning category.</p>
+
+        <input type="text" id="subjectName"
+            placeholder="Subject name">
+
+        <input type="text" id="subjectDescription"
+            placeholder="Short description">
+
+        <button class="primary-btn" id="saveSubject">
+            Create Subject
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- EDIT TASK MODAL -->
+<div class="modal" id="editModal">
+
+    <div class="modal-content">
+
+        <button class="close-modal" id="closeEditModal">×</button>
+
+        <h2>Edit Task</h2>
+
+        <input type="text" id="editTaskInput"
+            placeholder="Update your task">
+
+        <button class="primary-btn" id="saveEditTask">
+            Save Changes
+        </button>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
